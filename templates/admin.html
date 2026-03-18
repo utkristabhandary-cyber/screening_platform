@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<p>Monitor candidates, job requests, and shortlisting activity.</p>
+
+<h3>Candidates</h3>
+<table class="table table-sm table-bordered">
+  <thead>
+    <tr>
+      <th>Name</th><th>Skills</th><th>Experience</th><th>Availability</th><th>Location</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c in candidates %}
+    <tr>
+      <td>{{ c.name }}</td>
+      <td>{{ c.skills }}</td>
+      <td>{{ c.experience }} yrs</td>
+      <td>{{ c.availability|capitalize }}</td>
+      <td>{{ c.location }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h3>Job Requests</h3>
+<table class="table table-sm table-bordered">
+  <thead>
+    <tr>
+      <th>Role</th><th>Skills</th><th>Quantity</th><th>Urgency</th><th>Location</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in requests %}
+    <tr>
+      <td>{{ r.role }}</td>
+      <td>{{ r.skills }}</td>
+      <td>{{ r.quantity }}</td>
+      <td>{{ r.urgency|capitalize }}</td>
+      <td>{{ r.location }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
